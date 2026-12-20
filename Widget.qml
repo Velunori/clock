@@ -102,6 +102,9 @@ Item {
         }
     }
     IpcHandler {
+        // Each output has its own widget, but the shell has one IPC namespace.
+        // Screen list changes transfer ownership when an output disappears.
+        enabled: !!root.QsWindow.window && root.QsWindow.window.screen === Quickshell.screens[0]
         target: "velunori.clock"
         function status(): string {
             var widgets = root.bar ? root.bar.moduleWidgets(root.moduleName) : [root];
